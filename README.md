@@ -7,7 +7,7 @@ forecasting and approved remediation.
 
 <img width="1440" height="2607" alt="image" src="https://github.com/user-attachments/assets/ddbf0707-0606-4752-a223-10ef13883112" />
 
-*video - https://drive.google.com/file/d/1hY0EVhopo1rFhg9p8X3xlVdigcrMjalg/view?usp=sharing
+*demo video - https://drive.google.com/file/d/1hY0EVhopo1rFhg9p8X3xlVdigcrMjalg/view?usp=sharing
 
 ## Summary
 
