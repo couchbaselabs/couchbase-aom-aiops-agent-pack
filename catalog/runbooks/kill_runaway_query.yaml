@@ -1,0 +1,8 @@
+id: kill_runaway_query
+signature: runaway_query
+description: Cancel one long-running SQL++ request that is saturating the Query or Index Service.
+risk_level: high
+action:
+  tool: cb-actions::kill_query
+  arguments: {cluster: "{cluster}", request_id: "{request_id}"}
+verify: {check: query_active_requests, wait_seconds: 20}

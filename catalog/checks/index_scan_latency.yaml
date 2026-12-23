@@ -1,0 +1,8 @@
+id: index_scan_latency
+title: Average index scan latency
+service: index
+kind: anomaly
+unit: ns
+severity: high
+promql: avg(index_avg_scan_latency{$sel})
+baseline: {window: 7d, step: 5m, min_sigma: 3, min_delta: 1000000}

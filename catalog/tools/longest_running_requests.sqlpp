@@ -1,0 +1,20 @@
+/*
+name: longest_running_requests
+description: >
+  The SQL++ requests that have been executing longest right now, with the
+  statement, elapsed time, node and whether a primary index scan is in use.
+record_kind: sqlpp_query
+input: >
+  {"type": "object", "properties": {}}
+secrets:
+  - couchbase:
+      conn_string: CB_CONN_STRING
+      username: CB_USERNAME
+      password: CB_PASSWORD
+*/
+SELECT r.requestId, r.statement, r.elapsedTime, r.node, r.users,
+       r.phaseCounts.primaryScan AS primaryScan, r.state
+FROM system:active_requests AS r
+WHERE r.statement NOT LIKE '%system:active_requests%'
+ORDER BY STR_TO_DURATION(r.elapsedTime) DESC
+LIMIT 10

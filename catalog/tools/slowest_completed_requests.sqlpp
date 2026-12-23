@@ -1,0 +1,18 @@
+/*
+name: slowest_completed_requests
+description: >
+  The slowest recently completed SQL++ requests, with statement, elapsed
+  time, result count and error count.
+record_kind: sqlpp_query
+input: >
+  {"type": "object", "properties": {}}
+secrets:
+  - couchbase:
+      conn_string: CB_CONN_STRING
+      username: CB_USERNAME
+      password: CB_PASSWORD
+*/
+SELECT r.requestId, r.statement, r.elapsedTime, r.resultCount, r.errorCount, r.node, r.requestTime
+FROM system:completed_requests AS r
+ORDER BY STR_TO_DURATION(r.elapsedTime) DESC
+LIMIT 10

@@ -1,0 +1,8 @@
+id: memory_free
+title: Free memory on the tightest node
+service: cluster
+kind: forecast
+unit: bytes
+severity: high
+promql: min(sys_mem_actual_free{$sel})
+forecast: {window: 6h, direction: down, limit: 1073741824, warn_within_hours: 48}

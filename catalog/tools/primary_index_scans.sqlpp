@@ -1,0 +1,20 @@
+/*
+name: primary_index_scans
+description: >
+  Completed SQL++ requests that fell back to a primary index scan, the
+  usual sign of a missing secondary index.
+record_kind: sqlpp_query
+input: >
+  {"type": "object", "properties": {}}
+secrets:
+  - couchbase:
+      conn_string: CB_CONN_STRING
+      username: CB_USERNAME
+      password: CB_PASSWORD
+*/
+SELECT r.statement, COUNT(*) AS executions, MAX(r.elapsedTime) AS slowest
+FROM system:completed_requests AS r
+WHERE r.phaseCounts.primaryScan IS NOT MISSING
+GROUP BY r.statement
+ORDER BY executions DESC
+LIMIT 10

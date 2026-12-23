@@ -1,0 +1,52 @@
+# Runs the pack's MCP tool servers (and, for the demo, the simulator) on the
+# same Docker network as AOM, so AOM reaches them at
+# http://aiops-mcp-servers:8200 exactly as it reaches its own sample servers.
+#
+#   docker compose up --build -d
+#
+# AOM_DOCKER_NETWORK must name AOM's compose network. With AOM started from
+# its repository folder that is "couchbase-agent-operations-manager_default";
+# check with `docker network ls`.
+services:
+  aiops-mcp-servers:
+    build: .
+    container_name: aiops-mcp-servers
+    restart: unless-stopped
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: ["ALL"]
+    environment:
+      LOG_LEVEL: INFO
+      AIOPS_MCP_BEARER_TOKEN: ${AIOPS_MCP_BEARER_TOKEN:-}
+      AIOPS_AOM_AUTH_SECRET_KEY: ${AIOPS_AOM_AUTH_SECRET_KEY:-}
+      CB_USERNAME: ${CB_USERNAME:-Administrator}
+      CB_PASSWORD: ${CB_PASSWORD:-}
+    volumes:
+      # Edit a check, query or runbook and the next call uses it.
+      - ./catalog:/pack/catalog:ro
+      - ./config:/pack/config:ro
+    ports:
+      - "127.0.0.1:8200:8200"
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8200/healthz')"]
+      interval: 10s
+      timeout: 5s
+      retries: 15
+    networks: [aom]
+
+  # Demo only. Remove this service once config/clusters.yaml points at a
+  # real Prometheus, Alertmanager and Couchbase cluster.
+  aiops-simulator:
+    build: .
+    container_name: aiops-simulator
+    restart: unless-stopped
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: ["ALL"]
+    command: ["python3", "-m", "uvicorn", "aiops_pack.simulator.app:create_app", "--factory", "--host", "0.0.0.0", "--port", "8300"]
+    ports:
+      - "127.0.0.1:8300:8300"
+    networks: [aom]
+
+networks:
+  aom:
+    external: true
+    name: ${AOM_DOCKER_NETWORK:-couchbase-agent-operations-manager_default}

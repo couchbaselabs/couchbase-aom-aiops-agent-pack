@@ -1,0 +1,8 @@
+id: disk_data_growth
+title: Data Service disk usage against capacity
+service: data
+kind: forecast
+unit: bytes
+severity: high
+promql: sum(couch_docs_actual_disk_size{$sel})
+forecast: {window: 6h, direction: up, limit_from: disk_capacity_bytes, warn_within_hours: 72}

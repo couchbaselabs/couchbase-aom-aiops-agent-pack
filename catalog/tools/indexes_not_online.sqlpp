@@ -1,0 +1,16 @@
+/*
+name: indexes_not_online
+description: >
+  Indexes that are not online: still building, deferred or in error.
+record_kind: sqlpp_query
+input: >
+  {"type": "object", "properties": {}}
+secrets:
+  - couchbase:
+      conn_string: CB_CONN_STRING
+      username: CB_USERNAME
+      password: CB_PASSWORD
+*/
+SELECT i.name, i.keyspace_id, i.state, i.is_primary
+FROM system:indexes AS i
+WHERE i.state != "online"

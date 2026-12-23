@@ -1,0 +1,8 @@
+id: query_error_rate
+title: SQL++ errors per second
+service: query
+kind: anomaly
+unit: errors/s
+severity: medium
+promql: sum(rate(n1ql_errors{$sel}[5m]))
+baseline: {window: 7d, step: 5m, min_sigma: 3, min_delta: 1}

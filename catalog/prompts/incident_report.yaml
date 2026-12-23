@@ -1,0 +1,10 @@
+record_kind: prompt
+name: incident_report
+description: Drafts the incident ticket body from the pipeline's findings, actions and outcome.
+content: |
+  Draft an incident report for a ticket. Use only the facts below.
+  Sections: Summary, Impact, Timeline, Root cause, Action taken, Outcome, Follow-ups.
+  Keep it under 200 words. Mark anything not established as "unknown".
+
+  Facts (JSON):
+  {facts}

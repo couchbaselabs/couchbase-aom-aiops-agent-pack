@@ -1,0 +1,8 @@
+id: query_slow_ratio
+title: Share of SQL++ requests slower than one second
+service: query
+kind: anomaly
+unit: ratio
+severity: high
+promql: sum(rate(n1ql_requests_1000ms{$sel}[5m])) / clamp_min(sum(rate(n1ql_requests{$sel}[5m])), 0.001)
+baseline: {window: 7d, step: 5m, min_sigma: 3, min_delta: 0.05}

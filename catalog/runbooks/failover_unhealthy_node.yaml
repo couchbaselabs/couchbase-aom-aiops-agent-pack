@@ -1,0 +1,8 @@
+id: failover_unhealthy_node
+signature: node_unhealthy
+description: Gracefully fail over a node the cluster manager reports as unhealthy.
+risk_level: critical
+action:
+  tool: cb-actions::failover_node
+  arguments: {cluster: "{cluster}", node: "{node}", graceful: true}
+verify: {check: node_cpu, wait_seconds: 60}

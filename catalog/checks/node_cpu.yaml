@@ -1,0 +1,8 @@
+id: node_cpu
+title: Busiest node CPU utilization
+service: cluster
+kind: threshold
+unit: percent
+severity: medium
+promql: max(sys_cpu_utilization_rate{$sel})
+threshold: {op: ">", value: 85}

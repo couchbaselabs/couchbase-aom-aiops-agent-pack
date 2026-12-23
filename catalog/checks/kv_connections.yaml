@@ -1,0 +1,8 @@
+id: kv_connections
+title: Data Service client connections against the configured maximum
+service: data
+kind: forecast
+unit: connections
+severity: medium
+promql: sum(kv_curr_connections{$sel})
+forecast: {window: 6h, direction: up, limit_from: kv_max_connections, warn_within_hours: 48}

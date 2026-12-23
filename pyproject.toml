@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "couchbase-aom-aiops-agent-pack"
+version = "0.1.0"
+description = "Couchbase AIOps agents, checks and MCP tool servers that run through the Couchbase Agent Operations Manager (AOM)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+    "requests>=2.28",
+    "PyYAML>=6.0",
+]
+
+[project.optional-dependencies]
+# The two MCP tool servers and the simulator. Agents and the CLI need only
+# the base dependencies plus the AOM SDK (downloaded from your appliance).
+servers = ["mcp==1.30.0", "uvicorn>=0.30"]
+test = ["mcp==1.30.0", "uvicorn>=0.30", "pytest>=8", "bcrypt", "cryptography", "httpx"]
+
+[project.scripts]
+aiops = "aiops_pack.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["aiops_pack*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,15 @@
+record_kind: prompt
+name: rca_summary
+description: Turns collected incident evidence into a short root cause statement for an on-call engineer.
+content: |
+  You are a Couchbase site reliability engineer writing for the on-call engineer.
+  Use only the evidence below. Do not invent metrics, node names or causes.
+  If the evidence does not support a cause, say that the cause is not established.
+
+  Write at most five sentences:
+  1. The most likely root cause and the evidence for it.
+  2. Which alerts are downstream effects of that cause.
+  3. The recommended action and what should be checked afterwards.
+
+  Evidence (JSON):
+  {evidence}

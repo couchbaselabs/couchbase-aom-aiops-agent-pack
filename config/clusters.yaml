@@ -1,0 +1,18 @@
+# One entry per Couchbase cluster the pack may look at or act on.
+# The MCP servers read this file; agents only ever name the cluster.
+clusters:
+  demo-cluster:
+    # Out of the box everything points at the bundled simulator, which
+    # plays a cluster with a runaway query and a filling data disk.
+    prometheus_url: http://aiops-simulator:8300
+    alertmanager_url: http://aiops-simulator:8300
+    couchbase_url: http://aiops-simulator:8300     # real cluster: http(s)://host:8091
+    query_url: http://aiops-simulator:8300         # real cluster: http(s)://host:8093
+    username_env: CB_USERNAME
+    password_env: CB_PASSWORD
+    # Label selector that picks this cluster's series in Prometheus.
+    # Leave empty when one Prometheus scrapes one cluster.
+    selector: 'cluster="demo-cluster"'
+    limits:
+      disk_capacity_bytes: 500000000000
+      kv_max_connections: 60000
