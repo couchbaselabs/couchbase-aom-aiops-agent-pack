@@ -5,6 +5,53 @@ the [Couchbase Agent Operations Manager](https://github.com/couchbaselabs/couchb
 (AOM): detection, alert correlation, root cause diagnosis, capacity
 forecasting and approved remediation.
 
+## Summary
+
+AOM governs what an AI agent may see and do, but it ships no AIOps agents, no
+Couchbase telemetry tools and no remediation actions. This pack adds them, so
+a Couchbase AIOps loop can run on AOM end to end.
+
+**What it provides**
+
+- **Detection.** Eight checks against Couchbase metrics in Prometheus: five
+  that compare the current value with a 7-day baseline or a fixed threshold,
+  and three capacity forecasts.
+- **Correlation.** Firing alerts collapsed into incidents by service
+  dependency and start time, with one root alert per incident.
+- **Diagnosis.** Four read-only SQL++ diagnostics and rules that turn the
+  evidence into a named failure signature, such as a runaway query.
+- **Forecasting.** Hours until disk, memory and connection limits are reached
+  at the current growth rate.
+- **Remediation.** Runbooks that cancel a query, fail over a node or
+  rebalance, each held by AOM until a human approves the exact call, then
+  verified with a check.
+- **Setup.** One command that applies the roles, per-tool risk levels,
+  approval rule and five scoped agent identities to AOM.
+- **A simulator** with a scripted incident, for a demo before a real cluster
+  is connected.
+
+**Gaps it closes**
+
+| Gap in AOM alone | How the pack closes it | What stays open |
+|---|---|---|
+| No anomaly detection over Couchbase telemetry | Baseline checks run in Prometheus and are exposed as governed tools | No weekly seasonality model; metric names need checking per server version |
+| No alert ingestion or topology model | Alertmanager and cluster topology tools, plus dependency-based grouping | Grouping is rule-based and needs a `service` label on alerts |
+| Root cause analysis needs diagnostic tools registered | Catalog diagnostics behind one tool that accepts names only, never arbitrary SQL | No application traces, log search or deploy history |
+| No capacity forecasting | Linear forecasts for disk, memory and connections | Straight-line only; no cost optimization |
+| No remediation actions or runbook logic | Three action tools and two runbooks, with verification afterwards | No scale-out or pod restart; no automatic rollback |
+| No AIOps agents | Five reference agents and a pipeline that shares one trace | Reference quality: one failure signature is exercised end to end |
+| Tools reachable around the gateway | Bearer token and verification of AOM's signed caller identity | Off until the two settings are filled in |
+| Agents and prompts not under version control | Checks, queries, prompts and runbooks are files; each result carries the catalog version | Not yet published to Agent Catalog |
+
+Ticket enrichment is not covered: the pack has an incident report prompt but
+no agent that writes to a ticketing system.
+
+**Status.** Tested against AOM's SDK and AOM's own decision modules with fake
+storage, not against a running appliance. Run `aiops verify` after the quick
+start to check a live one.
+
+## What is in the pack
+
 The pack supplies what AOM leaves to the agent builder:
 
 | Piece | Where | What it is |
