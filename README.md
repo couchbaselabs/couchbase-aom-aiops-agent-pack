@@ -4,6 +4,7 @@ Reference AIOps agents for Couchbase Server that do all of their work through
 the [Couchbase Agent Operations Manager](https://github.com/couchbaselabs/couchbase-agent-operations-manager)
 (AOM): detection, alert correlation, root cause diagnosis, capacity
 forecasting and approved remediation.
+
 <img width="1440" height="2607" alt="image" src="https://github.com/user-attachments/assets/ddbf0707-0606-4752-a223-10ef13883112" />
 
 ## Summary
